@@ -15,7 +15,7 @@ Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angu
 
 ***
 
-# Métodos contenidos en las clase:
+# Métodos contenidos en la clase:
 
 ## _void_ desp(_long_ nDesp);
 >Este método rota cada uno de los motores hasta llegar al desplazamiento requerido
