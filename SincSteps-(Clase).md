@@ -1,3 +1,4 @@
+# **sincSteppers.h**
 Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angulo de paso de cada motor es distinto)
 
 ## _void_ SincSteps(_const int_ pasosRev1, _byte_ pin1Motor1, _byte_ pin2Motor1[, _byte_ pin3Motor1, _byte_ pin4Motor1], _const int_ pasosRev2, _byte_ pin1Motor2, _byte_ pin2Motor2[, _byte_ pin3Motor2, _byte_ pin4Motor2]);
@@ -45,3 +46,21 @@ Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angu
 ***
 
 >El desplazamiento de los motores se obtiene al calcular el máximo común divisor entre el número de pasos por revolución de los motores
+
+***
+
+### Ejemplo de un programa que desplaza hacia adelante dos motores iguales cada segundo
+    #define PPR 48
+    
+    SincSteps motores(PPR, 11, 9, 10, 8, PPR, 4, 6, 5, 7);
+    
+    void setup() {
+      Serial.begin(9600);
+    }
+    
+    void loop() {
+    
+      motores.desp(1); //mueve los motores 1 desplazamiento
+    
+      delay(1000);
+    }
