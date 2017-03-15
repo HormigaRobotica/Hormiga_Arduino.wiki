@@ -1,7 +1,7 @@
 Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angulo de paso de cada motor es distinto)
 
-## _void_ **SincSteps**(_const int_ pasosRev1, _byte_ pin1Motor1, _byte_ pin2Motor1[, _byte_ pin3Motor1, _byte_ pin4Motor1], _const int_ pasosRev2, _byte_ pin1Motor2, _byte_ pin2Motor2[, _byte_ pin3Motor2, _byte_ pin4Motor2]);
-
+## _void_ SincSteps(_const int_ pasosRev1, _byte_ pin1Motor1, _byte_ pin2Motor1[, _byte_ pin3Motor1, _byte_ pin4Motor1], _const int_ pasosRev2, _byte_ pin1Motor2, _byte_ pin2Motor2[, _byte_ pin3Motor2, _byte_ pin4Motor2]);
+>Constructor de la clase
 * **pasosRev1**: Número de pasos por revolución (ppr) del motor 1
 * **pin1Motor1**: pin 1 para el motor 1
 * **pin2Motor1**: pin 2 para el motor 1
@@ -12,3 +12,36 @@ Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angu
 * **pin2Motor2**: pin 2 para el motor 2
 * **pin3Motor2 (opcional)**: pin 3 para el motor 2
 * **pin4Motor2 (opcional)**: pin 4 para el motor 2
+
+***
+
+# Métodos contenidos en las clase:
+
+## _void_ desp(_long_ nDesp);
+>Este método rota cada uno de los motores hasta llegar al desplazamiento requerido
+* **nDesp**: Número de desplazamientos(rotación mínima equivalente) en la misma dirección a dar en los motores.
+
+## _void_ rev(_long_ nRev);
+>Este método rota los motores vueltas completas
+* **nRev**: Número de revoluciones en la misma dirección a dar en los motores.
+
+## _void_ despInv(_long_ nDesp);
+>Este método rota cada uno de los motores en direcciones opuestas hasta llegar al desplazamiento requerido
+* **nDesp**: Número de desplazamientos(rotación mínima equivalente) en direcciones opuestas a dar en los motores.
+
+## _void_ revInv(_long_ nRev);
+>Este método rota los motores en direcciones opuestas vueltas completas
+* **nRev**: Número de revoluciones en direcciones opuestas a dar en los motores.
+
+## _int_ getPasosDesp(_byte_ nMotor);
+>Este método retorna el número de pasos para que el motor solicitado de 1 desplazamiento
+* **nMotor**: indice del motor a revisar [0,1]
+
+## _void_ calcPasosDesp(_const int_ pasosRev1, _const int_ pasosRev2);
+>Este método calcula el numero de pasos requerido para un desplazamiento uniforme y lo almacena en uno de los atributos del objeto
+* **pasosRev1**: Número de pasos por revolución (ppr) del motor 1
+* **pasosRev2**: Número de pasos por revolución (ppr) del motor 2
+
+***
+
+>El desplazamiento de los motores se obtiene al calcular el máximo común divisor entre el número de pasos por revolución de los motores
