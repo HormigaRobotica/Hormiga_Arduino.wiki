@@ -57,7 +57,7 @@ Librería para rotar 2 motores paso a paso el mismo angulo (inclusive si el angu
 
 **Retorna:** None
 
-void setSpeed(unsigned long rpms);
+## _void_ setSpeed(_unsigned long_ rpms);
 >Establece la velocidad de rotación de los motores en revoluciones por minuto [RPM]
 * **rpms**: revoluciones por minuto [RPM] para la rotación del motor
 
